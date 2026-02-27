@@ -1,0 +1,173 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e") no-repeat center center/cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    font-size: 14px;
+}
+
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4));
+    z-index: -1;
+}
+
+
+h1 {
+    color: #ffffff;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    animation: fadeInDown 1s ease-in-out;
+}
+
+p {
+    color: #f1f1f1;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: fadeInUp 1.2s ease-in-out;
+}
+
+
+form {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    animation: zoomIn 1s ease;
+    transition: transform 0.3s ease;
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+form::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 18px;
+    background: linear-gradient(
+        45deg,
+        #ff6b6b,
+        #feca57,
+        #48dbfb,
+        #1dd1a1,
+        #5f27cd,
+        #ff9ff3
+    );
+    background-size: 400%;
+    z-index: -1;
+    animation: rainbowBorder 8s linear infinite;
+}
+form:hover {
+    transform: scale(1.02);
+}
+
+
+label {
+    font-weight: 600;
+    color: #333;
+    margin: 12px 0 6px;
+    display: block;
+}
+
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 10px rgba(255,107,107,0.4);
+    outline: none;
+}
+
+
+.radio-group,
+.checkbox-group {
+    margin-bottom: 15px;
+}
+
+.radio-group input,
+.checkbox-group input {
+    width: auto;
+    margin-right: 5px;
+}
+
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff6b6b, #ff9f43, #6c5ce7);
+    background-size: 300% 300%;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s ease;
+    animation: gradientMove 5s infinite alternate;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gradientMove {
+    0% { background-position: left; }
+    100% { background-position: right; }
+}
+
+
+@media (min-width: 768px) {
+body {
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 1024px) {
+body {
+        font-size: 18px;
+    }
+}
